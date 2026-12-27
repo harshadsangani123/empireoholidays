@@ -67,7 +67,8 @@
 }
 
 .footer-logo {
-    width: auto;
+    /* Reserves the logo's space before the lazy image loads */
+    width: 100%;
     display: block;
 }
 

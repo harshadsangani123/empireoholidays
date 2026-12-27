@@ -5,10 +5,10 @@
         <main class="main-content">
             <!-- Package Hero Image -->
             <section class="package-hero">
-                <img :src="package.photos[0]" :alt="package.name" class="hero-image" />
+                <img :src="package.photos[0]" :alt="package.name" class="hero-image" width="1200" height="800" fetchpriority="high" />
                 <div class="hero-overlay">
                     <div class="container">
-                        <h1 class="package-title">{{ package.name }}</h1>
+                        <h1 class="package-title">{{ package.name }} Tour Package</h1>
                         <p class="package-location" v-if="package.country">{{ package.country }}</p>
                         <p class="package-location" v-if="package.state">{{ package.state }}, India</p>
                     </div>
@@ -29,6 +29,9 @@
                                     :src="photo" 
                                     :alt="`${package.name} - Photo ${index + 1}`"
                                     class="gallery-image"
+                                    width="1200"
+                                    height="800"
+                                    loading="lazy"
                                     @click="openLightbox(index)"
                                 />
                             </div>
@@ -39,16 +42,9 @@
                             <h2>About {{ package.name }}</h2>
                             <p class="description-text">{{ package.detailedDescription || package.description }}</p>
                             
-                            <!-- Package Info - Price and Duration commented out - not showing to users currently -->
-                            <!-- <div v-if="package.price_per_person || package.duration" class="package-info">
-                                <div v-if="package.price_per_person" class="info-item">
-                                    <h3>Price</h3>
-                                    <p class="price-display">
-                                        <span class="price-amount">{{ formatPrice(package.price_per_person, package.currency) }}</span>
-                                        <span class="price-unit">per person</span>
-                                    </p>
-                                </div>
-                                <div v-if="package.duration" class="info-item">
+                            <!-- Duration commented out - not showing to users currently -->
+                            <!-- <div v-if="package.duration" class="package-info">
+                                <div class="info-item">
                                     <h3>Duration</h3>
                                     <p>{{ package.duration }}</p>
                                 </div>
@@ -178,16 +174,6 @@ export default {
             if (this.currentPhotoIndex > 0) {
                 this.currentPhotoIndex--;
             }
-        },
-        formatPrice(price, currency = 'INR') {
-            if (!price) return '';
-            const formatter = new Intl.NumberFormat('en-IN', {
-                style: 'currency',
-                currency: currency,
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 0,
-            });
-            return formatter.format(price);
         },
     },
 };

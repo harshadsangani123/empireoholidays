@@ -103,6 +103,11 @@ input:focus, textarea:focus, select:focus {
     box-shadow: 0 0 0 2px rgba(255, 56, 92, 0.1);
 }
 
+/* Without this, standards mode adds a gap below textareas */
+textarea {
+    display: block;
+}
+
 button {
     font-family: inherit;
     cursor: pointer;

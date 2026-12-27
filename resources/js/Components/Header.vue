@@ -2,7 +2,7 @@
     <header class="header">
         <div class="header-container">
             <Link href="/" class="logo">
-                <img :src="logo" alt="Empireo Holidays" class="logo-image">
+                <img :src="logo" alt="Empireo Holidays" class="logo-image" width="906" height="317">
             </Link>
             
             <nav class="nav" :class="{ active: isMenuOpen }">
@@ -29,7 +29,7 @@
 
 <script>
 import { Link } from '@inertiajs/vue3';
-import logo from '../../images/EMPIREO LOGO JPG (1).jpg';
+import logo from '../../images/empireo-header-logo.webp';
 
 export default {
     components: {

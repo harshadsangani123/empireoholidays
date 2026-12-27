@@ -17,8 +17,8 @@
                 <div class="video-overlay"></div>
                 <div class="video-hero-content">
                     <div class="container">
-                        <h1 class="video-hero-title">For those who do<br />everything beautifully</h1>
-                        <p class="video-hero-subtitle">EmpireoHolidays - Your premier platform for<br />wellness, fitness, and creative travel experiences</p>
+                        <h1 class="video-hero-title">Honeymoon, Family &amp; Group Tour Packages</h1>
+                        <p class="video-hero-subtitle">Honeymoon, family and group packages across India and abroad.<br />Get a free quote on WhatsApp.</p>
                         <div class="video-hero-buttons">
                             <Link href="/international" class="btn-hero btn-hero-primary">
                                 Explore International
@@ -203,7 +203,6 @@ import { Link } from '@inertiajs/vue3';
 import Header from '../Components/Header.vue';
 import Footer from '../Components/Footer.vue';
 import PackageCard from '../Components/PackageCard.vue';
-import heroLogo from '../../images/empireo-logo.jpg';
 
 export default {
     components: {
@@ -237,7 +236,6 @@ export default {
                 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&h=1080&fit=crop',
             ],
             autoPlayInterval: null,
-            heroLogo,
         };
     },
     computed: {
@@ -267,10 +265,10 @@ export default {
             }
         },
         nextSlide() {
-            this.currentSlide = (this.currentSlide + 1) % this.sliderImages.length;
+            this.currentSlide = (this.currentSlide + 1) % this.heroSliderImages.length;
         },
         prevSlide() {
-            this.currentSlide = (this.currentSlide - 1 + this.sliderImages.length) % this.sliderImages.length;
+            this.currentSlide = (this.currentSlide - 1 + this.heroSliderImages.length) % this.heroSliderImages.length;
         },
         goToSlide(index) {
             this.currentSlide = index;

@@ -1,8 +1,5 @@
 <template>
     <div>
-        <Head>
-            <title>Inquiry for {{ package.name }}</title>
-        </Head>
         <Header />
         
         <main class="main-content">
@@ -11,6 +8,7 @@
                 <div class="container">
                     <div class="package-details-content">
                         <div class="inquiry-form-container">
+                            <h1>Inquiry for {{ package.name }}</h1>
                             <h2>Send Your Inquiry</h2>
                             <p class="form-intro">Fill out the form below and we'll get back to you as soon as possible.</p>
                             
@@ -142,10 +140,10 @@
 
             <!-- Package Hero (show main image like detail page) -->
             <section class="package-hero" v-if="package && package.image">
-                <img :src="package.image" :alt="package.name" class="hero-image" />
+                <img :src="package.image" :alt="package.name" class="hero-image" width="1200" height="800" loading="lazy" />
                 <div class="hero-overlay">
                     <div class="container">
-                        <h1 class="package-title">Inquiry for {{ package.name }}</h1>
+                        <div class="package-title">{{ package.name }}</div>
                         <p class="package-location" v-if="package.country">{{ package.country }}</p>
                         <p class="package-location" v-if="package.state">{{ package.state }}, India</p>
                     </div>
@@ -158,13 +156,12 @@
 </template>
 
 <script>
-import { Head, Link, router } from '@inertiajs/vue3';
+import { Link, router } from '@inertiajs/vue3';
 import Header from '../Components/Header.vue';
 import Footer from '../Components/Footer.vue';
 
 export default {
     components: {
-        Head,
         Link,
         Header,
         Footer,

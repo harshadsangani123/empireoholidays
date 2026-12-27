@@ -2,6 +2,7 @@ import './bootstrap';
 import '../css/app.css';
 import { createApp, h } from 'vue'
 import { createInertiaApp } from '@inertiajs/vue3'
+import SeoHead from './Components/SeoHead.vue'
 
 createInertiaApp({
     resolve: name => {
@@ -9,7 +10,7 @@ createInertiaApp({
         return pages[`./Pages/${name}.vue`]
     },
     setup({ el, App, props, plugin }) {
-        createApp({ render: () => h(App, props) })
+        createApp({ render: () => [h(App, props), h(SeoHead)] })
             .use(plugin)
             .mount(el)
     },

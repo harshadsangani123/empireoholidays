@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Package;
 use App\Models\CmsPage;
+use App\Support\ContactDetails;
+use App\Support\Seo;
 use Inertia\Inertia;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -43,6 +45,7 @@ class HomeController extends Controller
         }
 
         return Inertia::render('Home', [
+            'seo' => Seo::home($homePage),
             'featuredInternational' => Package::international()
                 ->published()
                 ->featured()
@@ -66,7 +69,9 @@ class HomeController extends Controller
      */
     public function about()
     {
-        return Inertia::render('About');
+        return Inertia::render('About', [
+            'seo' => Seo::about(),
+        ]);
     }
 
     /**
@@ -75,6 +80,7 @@ class HomeController extends Controller
     public function international()
     {
         return Inertia::render('International', [
+            'seo' => Seo::international(),
             'packages' => Package::international()
                 ->published()
                 ->orderBy('sort_order')
@@ -89,6 +95,7 @@ class HomeController extends Controller
     public function domestic()
     {
         return Inertia::render('Domestic', [
+            'seo' => Seo::domestic(),
             'packages' => Package::domestic()
                 ->published()
                 ->orderBy('sort_order')
@@ -102,22 +109,18 @@ class HomeController extends Controller
      */
     public function contact()
     {
-        $contactPage = CmsPage::where('page_type', 'contact')
-            ->where('is_published', true)
-            ->first();
+        $contact = ContactDetails::current();
 
         $contactInfo = [
-            'phone' => $contactPage?->getContentField('phone', '+1 234 567 890'),
-            'email' => $contactPage?->getContentField('email', 'info@empireoholidays.com'),
-            'whatsapp' => $contactPage?->getContentField('whatsapp', '1234567890'),
-            'business_hours' => $contactPage?->getContentField(
-                'business_hours',
-                "Monday - Sunday: 9:00 AM - 8:00 PM"
-            ),
-            'address' => $contactPage?->getContentField('address', ''),
+            'phone' => $contact['phone'],
+            'email' => $contact['email'] ?? 'info@empireoholidays.com',
+            'whatsapp' => $contact['whatsapp'],
+            'business_hours' => $contact['business_hours'] ?? 'Monday - Sunday: 9:00 AM - 8:00 PM',
+            'address' => $contact['address'] ?? '',
         ];
 
         return Inertia::render('Contact', [
+            'seo' => Seo::contact(),
             'contactInfo' => $contactInfo,
         ]);
     }
@@ -182,6 +185,7 @@ class HomeController extends Controller
         }
 
         return Inertia::render('PackageDetail', [
+            'seo' => Seo::package($package),
             'package' => $this->formatPackageForDetail($package),
         ]);
     }
@@ -198,8 +202,6 @@ class HomeController extends Controller
             'state' => $package->state,
             'description' => $package->description,
             'image' => $package->main_image_url ?? $package->image,
-            'price_per_person' => $package->price_per_person,
-            'currency' => $package->currency,
             'duration' => $package->duration,
             'type' => $package->type,
         ];
@@ -219,8 +221,6 @@ class HomeController extends Controller
             'detailedDescription' => $package->getDetailedDescription(),
             'image' => $package->main_image_url ?? $package->image,
             'photos' => $package->photos,
-            'price_per_person' => $package->price_per_person,
-            'currency' => $package->currency,
             'duration' => $package->duration,
             'inclusions' => $package->inclusions ?? [],
             'exclusions' => $package->exclusions ?? [],

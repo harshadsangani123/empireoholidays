@@ -14,10 +14,12 @@
                 <div class="container">
                     <div class="grid grid-3">
                         <PackageCard 
-                            v-for="pkg in packages" 
+                            v-for="(pkg, index) in packages" 
                             :key="pkg.id"
                             :package="pkg"
                             type="international"
+                            heading-tag="h2"
+                            :eager="index < 3"
                         />
                     </div>
                 </div>

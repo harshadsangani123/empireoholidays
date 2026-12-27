@@ -1,16 +1,10 @@
 <template>
     <div class="package-card">
         <Link :href="detailUrl" class="package-card-link">
-            <img :src="packageData.image" :alt="packageData.name" class="package-card-image" />
+            <img :src="packageData.image" :alt="packageData.name" class="package-card-image" width="800" height="600" :loading="eager ? 'eager' : 'lazy'" />
             <div class="package-card-content">
-                <h3 class="package-card-title">{{ packageData.name }}</h3>
+                <component :is="headingTag" class="package-card-title">{{ packageData.name }}</component>
                 <p class="package-card-description">{{ packageData.description }}</p>
-                <!-- Price display commented out - not showing to users currently -->
-                <!-- <div v-if="packageData.price_per_person" class="package-card-price">
-                    <span class="price-label">Starting from</span>
-                    <span class="price-amount">{{ formatPrice(packageData.price_per_person, packageData.currency) }}</span>
-                    <span class="price-unit">per person</span>
-                </div> -->
                 <!-- Duration display commented out - not showing to users currently -->
                 <!-- <div v-if="packageData.duration" class="package-card-duration">
                     <span>{{ packageData.duration }}</span>
@@ -39,6 +33,15 @@ export default {
             type: String,
             default: null,
         },
+        headingTag: {
+            type: String,
+            default: 'h3',
+        },
+        // True for cards visible on the first screen
+        eager: {
+            type: Boolean,
+            default: false,
+        },
     },
     computed: {
         packageData() {
@@ -62,18 +65,6 @@ export default {
         },
         inquiryUrl() {
             return `/package/${this.packageType}/${this.packageData.id}/inquiry`;
-        },
-    },
-    methods: {
-        formatPrice(price, currency = 'INR') {
-            if (!price) return '';
-            const formatter = new Intl.NumberFormat('en-IN', {
-                style: 'currency',
-                currency: currency,
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 0,
-            });
-            return formatter.format(price);
         },
     },
 };

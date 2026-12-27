@@ -25,7 +25,7 @@
                 
                 <!-- Logo Section -->
                 <div class="footer-section footer-logo-section">
-                    <img :src="footerLogo" alt="Empireo Holidays" class="footer-logo">
+                    <img :src="footerLogo" alt="Empireo Holidays" class="footer-logo" width="960" height="331" loading="lazy">
                 </div>
                 
                 <!-- Tour Types Section -->
@@ -56,7 +56,7 @@
                     </div>
 
                     <!-- Social Icons -->
-                    <div class="footer-social">
+                    <div class="footer-social" v-if="hasSocialLinks">
                         <p class="footer-social-title">Follow Us</p>
                         <div class="footer-social-icons">
                             <a
@@ -77,7 +77,7 @@
                                 rel="noopener"
                                 aria-label="Follow us on Instagram"
                             >
-                                <img :src="instagramIcon" alt="Instagram" class="footer-social-image" />
+                                <img :src="instagramIcon" alt="Instagram" class="footer-social-image" width="28" height="28" loading="lazy" />
                             </a>
                             <a
                                 v-if="socialLinks.linkedin"
@@ -106,7 +106,7 @@
 <script>
 import { Link, usePage } from '@inertiajs/vue3';
 import instagramIcon from '../../images/icon-instagram.svg';
-import footerLogo from '../../images/EMPIREO LOGO PNG (1).png';
+import footerLogo from '../../images/empireo-footer-logo.webp';
 
 export default {
     components: {
@@ -120,34 +120,17 @@ export default {
     },
     computed: {
         footerContact() {
-            const page = usePage();
-            return page.props.footerContact || {
-                phone: '+9016393892',
-                email: 'empireoholidays@gmail.com',
-                whatsapp: '1234567890',
-                business_hours: 'Monday - Sunday: 9:00 AM - 7:00 PM',
-                address: '',
-            };
+            return usePage().props.footerContact || {};
         },
         whatsappUrl() {
-            const phone = this.footerContact.whatsapp || '1234567890';
             const message = encodeURIComponent("Hi, I'm interested in your travel packages.");
-            return `https://wa.me/${phone}?text=${message}`;
+            return `https://wa.me/${this.footerContact.whatsapp}?text=${message}`;
         },
         socialLinks() {
-            const defaults = {
-                facebook: 'https://www.facebook.com/',
-                instagram: 'https://www.instagram.com/',
-                linkedin: 'https://www.linkedin.com/',
-            };
-
-            const social = (this.footerContact && this.footerContact.social) || {};
-
-            return {
-                facebook: social.facebook || defaults.facebook,
-                instagram: social.instagram || defaults.instagram,
-                linkedin: social.linkedin || defaults.linkedin,
-            };
+            return this.footerContact.social || {};
+        },
+        hasSocialLinks() {
+            return Object.values(this.socialLinks).some(Boolean);
         },
     },
 };

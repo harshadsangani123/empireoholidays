@@ -167,9 +167,8 @@ export default {
     },
     computed: {
         whatsappUrl() {
-            const phone = this.contactInfo?.whatsapp || '1234567890';
             const message = encodeURIComponent('Hi, I have a travel inquiry.');
-            return `https://wa.me/${phone}?text=${message}`;
+            return `https://wa.me/${this.contactInfo.whatsapp}?text=${message}`;
         },
     },
     methods: {

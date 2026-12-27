@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Mail\PackageInquiryMail;
+use App\Support\Seo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
@@ -21,6 +22,7 @@ class InquiryController extends Controller
             ->firstOrFail();
 
         return inertia('PackageInquiry', [
+            'seo' => Seo::inquiry($package),
             'package' => [
                 'id' => $package->id,
                 'name' => $package->name,
