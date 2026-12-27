@@ -111,7 +111,11 @@
                                 
                                 <!-- Google reCAPTCHA -->
                                 <div class="form-group" v-if="recaptchaSiteKey">
-                                    <div class="g-recaptcha" :data-sitekey="recaptchaSiteKey"></div>
+                                    <RecaptchaWidget
+                                        ref="recaptcha"
+                                        v-model="form['g-recaptcha-response']"
+                                        :site-key="recaptchaSiteKey"
+                                    />
                                     <span v-if="errors['g-recaptcha-response']" class="error-text">{{ errors['g-recaptcha-response'] }}</span>
                                 </div>
                                 
@@ -159,12 +163,14 @@
 import { Link, router } from '@inertiajs/vue3';
 import Header from '../Components/Header.vue';
 import Footer from '../Components/Footer.vue';
+import RecaptchaWidget from '../Components/RecaptchaWidget.vue';
 
 export default {
     components: {
         Link,
         Header,
         Footer,
+        RecaptchaWidget,
     },
     props: {
         package: {
@@ -178,17 +184,7 @@ export default {
     },
     data() {
         return {
-            form: {
-                name: '',
-                email: '',
-                phone: '',
-                travel_date: '',
-                number_of_travelers: '',
-                message_text: '',
-                package_id: this.package.id,
-                package_name: this.package.name,
-                package_type: this.package.type,
-            },
+            form: this.emptyForm(),
             errors: {},
             submitting: false,
             success: false,
@@ -204,55 +200,45 @@ export default {
         },
     },
     methods: {
+        emptyForm() {
+            return {
+                name: '',
+                email: '',
+                phone: '',
+                travel_date: '',
+                number_of_travelers: '',
+                message_text: '',
+                package_id: this.package.id,
+                package_name: this.package.name,
+                package_type: this.package.type,
+                'g-recaptcha-response': '',
+            };
+        },
         handleSubmit() {
             this.errors = {};
             
-            // Get reCAPTCHA response from DOM
-            let recaptchaResponse = '';
-            if (this.recaptchaSiteKey) {
-                const recaptchaElement = document.getElementById('g-recaptcha-response');
-                if (recaptchaElement) {
-                    recaptchaResponse = recaptchaElement.value;
-                }
-            }
-            
-            // Validate reCAPTCHA if site key is configured
-            if (this.recaptchaSiteKey && !recaptchaResponse) {
-                this.errors['g-recaptcha-response'] = 'Please complete the reCAPTCHA verification.';
+            if (this.recaptchaSiteKey && !this.form['g-recaptcha-response']) {
+                this.errors['g-recaptcha-response'] = 'Please complete the CAPTCHA';
                 return;
             }
             
             this.submitting = true;
             
-            // Add reCAPTCHA response to form data
-            const formData = {
-                ...this.form,
-                'g-recaptcha-response': recaptchaResponse,
-            };
-            
-            router.post('/inquiry', formData, {
+            router.post('/inquiry', this.form, {
                 preserveScroll: true,
-                onSuccess: (page) => {
+                onSuccess: () => {
                     this.success = true;
-                    this.submitting = false;
                     this.errors = {};
-                    // Reset form
-                    this.form = {
-                        name: '',
-                        email: '',
-                        phone: '',
-                        travel_date: '',
-                        number_of_travelers: '',
-                        message_text: '',
-                        package_id: this.package.id,
-                        package_name: this.package.name,
-                        package_type: this.package.type,
-                    };
+                    this.form = this.emptyForm();
                 },
                 onError: (errors) => {
                     this.errors = errors;
-                    this.submitting = false;
                     this.success = false;
+                },
+                // Runs after success, validation errors and failed requests alike
+                onFinish: () => {
+                    this.submitting = false;
+                    this.$refs.recaptcha?.reset();
                 },
             });
         },
@@ -408,18 +394,6 @@ export default {
     .form-actions {
         flex-direction: column;
     }
-    
-    .g-recaptcha {
-        transform: scale(0.85);
-        transform-origin: 0 0;
-    }
-}
-
-/* reCAPTCHA Styling */
-.g-recaptcha {
-    margin: 20px 0;
-    display: flex;
-    justify-content: flex-start;
 }
 </style>
 

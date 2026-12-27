@@ -48,7 +48,7 @@ class InquiryController extends Controller
             
             if (!$recaptchaResponse) {
                 return back()->withErrors([
-                    'g-recaptcha-response' => 'Please complete the reCAPTCHA verification.',
+                    'g-recaptcha-response' => 'Please complete the CAPTCHA',
                 ])->withInput();
             }
             
